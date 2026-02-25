@@ -1,0 +1,293 @@
+Build a production-ready Hotel Analytics Dashboard (Frontend Only).
+
+Tech Stack:
+
+React (Vite)
+
+TypeScript
+
+Tailwind CSS
+
+Recharts
+
+Axios
+
+React Query (@tanstack/react-query)
+
+Framer Motion
+
+No backend
+
+All data must come from n8n webhook endpoints
+
+Webhook URLs must be stored in .env
+
+🎨 DESIGN REQUIREMENTS
+
+Theme Colors:
+Primary Blue: #074D9E
+Secondary Blue: #1783DF
+
+Design Style:
+
+Modern SaaS Admin Dashboard
+
+Clean layout similar to hotel management system
+
+Sidebar navigation
+
+KPI cards
+
+Charts
+
+Booking table
+
+Notification panel
+
+Soft shadows
+
+Rounded cards
+
+Fully responsive
+
+📊 GOOGLE SHEET FIELDS
+
+The dashboard must use these fields from Google Sheets (via n8n):
+
+customer_name
+contact_number
+email
+booking_type
+event_type
+check_in_date
+check_out_date
+event_date
+guest_count
+room_or_hall_preference
+budget_range
+selected_add_ons
+estimated_price
+language_detected
+status
+
+hotel_id
+hotel_name
+tour_link
+availability
+pricing
+
+🧩 DASHBOARD FEATURES
+1️⃣ KPI Cards (Top Section)
+
+Show:
+
+Total Bookings
+
+Total Revenue (sum of estimated_price where status = Approved or Checked-In)
+
+Active Bookings (status = Approved or Pending)
+
+Cancelled Bookings
+
+Occupancy Rate (calculated from availability)
+
+Upcoming Events
+
+GET:
+VITE_N8N_DASHBOARD_WEBHOOK
+
+Response format from n8n:
+
+{
+kpis: {
+totalBookings: number,
+totalRevenue: number,
+activeBookings: number,
+cancelledBookings: number,
+occupancyRate: number,
+upcomingEvents: number
+},
+bookings: [...],
+revenueTrend: [...],
+platformDistribution: [...],
+statusChanges: [...]
+}
+
+2️⃣ Revenue Trend Chart
+
+Line chart:
+
+X axis: month
+
+Y axis: revenue
+
+Smooth curve
+
+Tooltip
+
+Data key: revenueTrend
+
+3️⃣ Booking Distribution Chart
+
+Donut chart:
+
+Room bookings vs Banquet bookings
+
+Use booking_type field.
+
+4️⃣ Booking Status Chart
+
+Bar chart:
+
+Approved
+
+Pending
+
+Cancelled
+
+Checked-In
+
+Use status field.
+
+5️⃣ Booking Table
+
+Columns:
+
+Booking ID (generate from row index)
+Customer Name
+Booking Type (Room / Banquet)
+Room/Hall Preference
+Guest Count
+Estimated Price
+Check-in / Event Date
+Status
+
+Add status badge colors:
+
+Approved → Green
+Pending → Yellow
+Cancelled → Red
+Checked-In → Blue
+
+🔔 6️⃣ STATUS CHANGE NOTIFICATIONS
+
+Whenever status changes in Google Sheet:
+
+n8n must detect change and send latest statusChanges array.
+
+Webhook response includes:
+
+{
+statusChanges: [
+{
+customer_name: "Riya Sharma",
+previousStatus: "Pending",
+newStatus: "Approved",
+time: "10:30 AM"
+}
+]
+}
+
+Frontend must:
+
+Show notification toast
+
+Show notification panel (bell icon)
+
+Show message like:
+
+"Riya Sharma booking status changed to Approved"
+
+Use framer-motion animation.
+Auto-dismiss after 5 seconds.
+Keep history in notification dropdown.
+
+📁 REQUIRED STRUCTURE
+
+src/
+components/
+Sidebar.tsx
+Header.tsx
+KpiCard.tsx
+RevenueChart.tsx
+StatusChart.tsx
+BookingTypeDonut.tsx
+BookingTable.tsx
+NotificationBell.tsx
+NotificationToast.tsx
+Loader.tsx
+pages/
+Dashboard.tsx
+services/
+api.ts
+types/
+dashboard.ts
+
+🔌 API LAYER
+
+Create axios instance.
+
+Use React Query for:
+
+Fetching dashboard data
+
+Polling every 30 seconds
+
+Detecting status changes
+
+Updating notification state
+
+🧾 .env FILE
+
+Create .env.example:
+
+VITE_N8N_DASHBOARD_WEBHOOK=
+
+All API calls must use:
+
+import.meta.env.VITE_N8N_DASHBOARD_WEBHOOK
+
+No hardcoded URLs allowed.
+
+⚙️ IMPORTANT REQUIREMENTS
+
+Must work without backend
+
+All business logic handled in n8n
+
+Google Sheets must not be accessed directly
+
+Show skeleton loaders
+
+Show error state UI
+
+No console errors
+
+Clean TypeScript typing
+
+Fully responsive
+
+Production-quality UI
+
+Generate complete working frontend project code.
+
+🧠 Recommended n8n Architecture
+
+Google Sheets →
+Compare status with previous snapshot →
+Detect changes →
+Aggregate KPI values →
+Respond to Webhook with structured JSON
+
+Single webhook only.
+
+🚀 Final Result
+
+You will have:
+
+✔ SaaS-style analytics dashboard
+✔ Blue professional theme
+✔ Google Sheet powered analytics
+✔ Real-time status notifications
+✔ No backend required
+✔ Enterprise demo ready
